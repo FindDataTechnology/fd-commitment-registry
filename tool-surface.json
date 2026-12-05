@@ -1,0 +1,22 @@
+{
+  "schema": "mcp-tool-surface/v1",
+  "server": "fd-commitment-registry",
+  "entry_path": "/fd-commitment-registry",
+  "product_line": "base",
+  "hosting": ["shared-instance"],
+  "description": "承诺市场的登记与裁决账服务：判据册版本化、承诺前置校验（边界正反两面/判据在册且钉版本/agent 类须有人类责任人）、裁决三态（执行者不得自证、无法判定须带缺失清单、证据须可复跑）、陈旧标定（过期/判据升版/上游变更）。纯 SQLite，无外部依赖。",
+  "naming_convention": {"order": "verb_noun", "applies_to": "new_tools", "note": "六工具一律动词_名词。"},
+  "tool_groups": [
+    {"group": "registry", "level": "commercial", "tools": ["register_criterion", "create_commitment", "record_verdict"], "notes": "三个写面：判据登记、立承诺、记裁决。全部前置校验，坏数据写不进去。"},
+    {"group": "read", "level": "commercial", "tools": ["get_commitment", "get_verdict", "mark_stale_verdicts"], "notes": "读面 + 陈旧扫描。mark_stale_verdicts 有副作用（写陈旧标记，不改写原结论）。"}
+  ],
+  "tool_annotations": {
+    "register_criterion": {"readOnlyHint": false, "destructiveHint": false, "idempotentHint": false, "openWorldHint": false},
+    "create_commitment": {"readOnlyHint": false, "destructiveHint": false, "idempotentHint": false, "openWorldHint": false},
+    "record_verdict": {"readOnlyHint": false, "destructiveHint": false, "idempotentHint": false, "openWorldHint": false},
+    "get_commitment": {"readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false},
+    "get_verdict": {"readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false},
+    "mark_stale_verdicts": {"readOnlyHint": false, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false}
+  },
+  "skills_eligible_for_packs": ["commitment-protocol", "verdict-protocol", "liability-protocol"]
+}

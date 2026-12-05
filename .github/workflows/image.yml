@@ -1,0 +1,16 @@
+# fd-commitment-registry 出片：走 fd-ci 共享 workflow（公开仓 = 免费无限额度）。
+# 内容闸门：同 content 不铸新 tag；不可变 sha-<7>。
+name: image
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-push:
+    uses: FindDataTechnology/fd-ci/.github/workflows/image-build.yml@main
+    secrets: inherit
+    with:
+      image: fd-commitment-registry
+      namespace: finddata

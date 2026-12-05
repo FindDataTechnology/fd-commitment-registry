@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fd-commitment-registry"
+dynamic = ["version"]
+description = "承诺登记与裁决账：让「通过」成为可复算、可过期、不可自证的记录（承诺市场板块服务实现）"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "FindDataTechnology" }]
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["fastmcp>=4.2.4,<5"]
+dev = ["pytest"]
+
+[project.scripts]
+commitment-registry = "fd_commitment_registry.cli:main"
+commitment-registry-mcp = "fd_commitment_registry.server:serve_cli"
+
+[project.urls]
+Homepage = "https://github.com/FindDataTechnology/fd-commitment-registry"
+
+[tool.setuptools.dynamic]
+version = { attr = "fd_commitment_registry.__version__" }
+
+[tool.setuptools]
+packages = ["fd_commitment_registry"]
