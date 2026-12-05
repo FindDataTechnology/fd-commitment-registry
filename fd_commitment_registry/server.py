@@ -127,8 +127,23 @@ def main(transport: str = "stdio", host: str = "127.0.0.1", port: int = 8330) ->
     mcp = build_mcp()
     if transport == "stdio":
         mcp.run()
-    else:
-        mcp.run(transport="http", host=host, port=port)
+        return
+
+    # 共享 bearer 门：只有 MCP_BEARER_TOKEN 非空才挂——未配时与接入前逐字节一致。
+    # /health 永远豁免（探针）；数据面 /mcp 不在豁免里。
+    from . import auth
+
+    middleware = None
+    if auth.gate_enabled():
+        from starlette.middleware import Middleware
+
+        middleware = [Middleware(auth.BearerAuthMiddleware)]
+
+    app = mcp.http_app(path="/mcp", middleware=middleware, transport="http")
+
+    import uvicorn
+
+    uvicorn.run(app, host=host, port=port, log_level="info")
 
 
 def serve_cli(argv: list[str] | None = None) -> None:
